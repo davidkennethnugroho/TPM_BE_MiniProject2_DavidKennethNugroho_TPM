@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVault — Catatan Tontonan</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>CineVault</h1>
+    <p>Catatan pribadi tontonan Anime, Movie, dan Drama</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 id="form-title">Tambah Tontonan</h2>
+
+      <form id="watch-form" novalidate>
+        <input type="hidden" id="item-id" />
+
+        <div class="form-group">
+          <label for="category">Kategori</label>
+          <select id="category">
+            <option value="">-- Pilih Kategori --</option>
+          </select>
+          <small class="error-msg" id="error-category"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Judul</label>
+          <input type="text" id="title" placeholder="Contoh: Spirited Away" />
+          <small class="error-msg" id="error-title"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="genre">Genre</label>
+          <input type="text" id="genre" placeholder="Contoh: Fantasy, Adventure" />
+          <small class="error-msg" id="error-genre"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="rating">Rating (1 - 10)</label>
+          <input type="number" id="rating" min="1" max="10" step="0.5" placeholder="Contoh: 8.5" />
+          <small class="error-msg" id="error-rating"></small>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" id="submit-btn">Simpan</button>
+          <button type="button" id="cancel-btn" class="btn-secondary hidden">Batal</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="table-top">
+        <h2>Daftar Tontonan</h2>
+        <select id="filter-category">
+          <option value="ALL">Semua Kategori</option>
+        </select>
+      </div>
+
+      <p id="status-text" class="status-text hidden"></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Kategori</th>
+            <th>Judul</th>
+            <th>Genre</th>
+            <th>Rating</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="watch-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
